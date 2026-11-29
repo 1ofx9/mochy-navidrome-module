@@ -7,8 +7,6 @@
 
 A lightweight, stateless web module connecting [Navidrome](https://www.navidrome.org/) and Subsonic-compatible music servers to [Mochy Music](https://realidkroo.github.io/Mochy-Music/) on Android.
 
----
-
 ## Features
 
 - **Mochy Web Module Spec**: Implements `/manifest.json`, `/icon.png`, `/logo.png`, `/search`, `/stream/{id}`, `/audio/{id}`, `/art/{id}`, `/lyrics`, `/metadata`, and `/health`.
@@ -20,8 +18,6 @@ A lightweight, stateless web module connecting [Navidrome](https://www.navidrome
 - **In-Memory Artwork Cache**: Thread-safe LRU cover art cache with SHA-256 ETags and HTTP 304 revalidation.
 - **Multi-Server Support**: Serve multiple Navidrome servers from a single container via path prefixes (`SERVERS=music:...,dolby:...`) or across separate containers.
 - **Zero Third-Party Dependencies**: Pure Go standard library implementation.
-
----
 
 ## Docker Deployment
 
@@ -75,8 +71,6 @@ curl http://localhost:8090/health
 # {"status":"ok","version":"1.5.2"}
 ```
 
----
-
 ## Reverse Proxy Setup (Optional)
 
 If exposing the module through a reverse proxy, pass the incoming host and headers:
@@ -107,14 +101,14 @@ Set `PUBLIC_URL` when using a reverse proxy:
 PUBLIC_URL=https://music-module.example.com
 ```
 
----
+> **Note on Mochy 8.5+ Networking**: Starting with Mochy Music v8.5.0+, the app includes an internal SSRF guard (`ModuleUrlGuard`) that blocks private LAN IPs and Carrier-Grade NAT (CGNAT `100.64.0.0/10` used by Tailscale/Headscale). For Mochy 8.5+, ensure your module domain resolves to a publicly routable IP address (such as through a free **Cloudflare Tunnel**, VPS reverse proxy, or public domain) rather than a direct Tailscale/LAN IP.
 
 ## Setup in Mochy Music (Android)
 
 1. Open **Mochy Music** on your Android phone.
 2. Navigate to **Settings** → **Modules** → **Add a module**.
 3. Select **Add from a link** and enter your module manifest URL:
-   - **Single Server**: `https://music-module.example.com/manifest.json` (or `http://<LAN_IP>:8090/manifest.json`)
+   - **Single Server**: `https://music-module.example.com/manifest.json`
    - **Multi-Server**: `https://music-module.example.com/<slug>/manifest.json` (e.g. `/music/manifest.json` and `/dolby/manifest.json`)
    *(Visiting `https://music-module.example.com/` in any browser displays a dashboard with copyable manifest URLs for all configured libraries).*
 4. Tap **Add**. Mochy will register the **Navidrome** module.
@@ -123,8 +117,6 @@ PUBLIC_URL=https://music-module.example.com
    - **Password**: Your Navidrome password.
    - **Audio Quality**: Preferred streaming quality (`hires`, `lossless`, `high`, or `low`).
 6. Search and stream tracks from your Navidrome library directly in Mochy Music.
-
----
 
 ## Configuration Reference
 
@@ -140,8 +132,6 @@ Refer to [`.env.example`](.env.example) for environment variable defaults:
 | `MODULE_NAME` | `Navidrome` | Display name shown in Mochy Music (e.g. `Navidrome (Family)`). |
 | `LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warn`, `error`. |
 | `LOG_FORMAT` | `text` | Log format: `text` or `json`. |
-
----
 
 ## Multi-Server Setup (Multiple Navidrome Instances)
 
@@ -213,8 +203,6 @@ services:
 
 Both instances will appear as separate music providers side-by-side in Mochy Music under **Play from**, allowing one-tap switching between libraries.
 
----
-
 ## Development & Local Build
 
 Requirements: Go 1.24+
@@ -231,8 +219,6 @@ go test -v ./...
 go run ./cmd/module
 ```
 
----
-
 ## Security & Architecture
 
 - **Stateless**: Does not store credentials, session tokens, or music files on disk.
@@ -240,8 +226,6 @@ go run ./cmd/module
 - **Subsonic Token Auth**: Uses Subsonic's salted MD5 token authentication (`hex(md5(password + salt))`); raw passwords are never sent in query strings.
 - **Private**: Does not scrobble or log listening activity.
 - **Bounded Streams**: Upstream payloads and artwork responses are bounded with size limits to prevent unbounded memory usage.
-
----
 
 ## License
 
