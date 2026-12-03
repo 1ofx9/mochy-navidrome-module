@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-03
+
+### Fixed
+
+- Fixed standard Subsonic `getLyrics.view` plain-lyrics fallback to read OpenSubsonic/Navidrome's `value` JSON field (keeping `content` as fallback).
+- Applied OpenSubsonic `offset` timing adjustments to synced lyrics timestamps and added fallback support for unsynced `structuredLyrics` (`synced: false`).
+
+### Documentation
+
+- Added a notice in README pointing Mochy 9.0+ / zero-Docker / Tailscale users to [Navichy](https://github.com/1ofx9/navichy).
+
 ## [1.5.2] - 2026-11-22
 
 ### Changed

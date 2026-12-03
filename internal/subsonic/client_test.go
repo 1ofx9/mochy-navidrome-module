@@ -88,6 +88,30 @@ func TestGetLyricsSynced(t *testing.T) {
 	if !strings.Contains(synced, "[00:12.34] I've been walking down this road") {
 		t.Fatalf("unexpected synced lyrics format: %q", synced)
 	}
+
+	offsetSynced, _, err := client.GetLyrics(context.Background(), "s-4", "Artist", "Offset Song")
+	if err != nil {
+		t.Fatalf("GetLyrics offset failed: %v", err)
+	}
+	if offsetSynced != "[00:12.84] Offset line one" {
+		t.Fatalf("unexpected offset synced lyrics: %q", offsetSynced)
+	}
+}
+
+func TestGetLyricsUnsyncedStructuredFallback(t *testing.T) {
+	fake := fakes.NewNavidrome(t)
+	client := newTestClient(fake)
+
+	synced, plain, err := client.GetLyrics(context.Background(), "s-3", "Never Shout Never", "Small Town Girl")
+	if err != nil {
+		t.Fatalf("GetLyrics failed: %v", err)
+	}
+	if synced != "" {
+		t.Fatalf("expected empty synced lyrics, got %q", synced)
+	}
+	if plain != "Small town line one\nSmall town line two" {
+		t.Fatalf("unexpected plain lyrics: %q", plain)
+	}
 }
 
 func TestGetLyricsPlainFallback(t *testing.T) {

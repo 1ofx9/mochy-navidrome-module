@@ -151,6 +151,7 @@ type StandardLyricsResponse struct {
 	Lyrics struct {
 		Artist  string `json:"artist"`
 		Title   string `json:"title"`
+		Value   string `json:"value"`
 		Content string `json:"content"`
 	} `json:"lyrics"`
 }

@@ -185,17 +185,34 @@ func (c *Client) GetLyrics(ctx context.Context, id, artist, title string) (strin
 	if id != "" {
 		var listResp LyricsListResponse
 		if err := c.call(ctx, "getLyricsBySongId", url.Values{"id": {id}}, &listResp); err == nil {
+			var plainFallback string
 			for _, item := range listResp.LyricsList.StructuredLyrics {
-				if item.Synced && len(item.Lines) > 0 {
+				if len(item.Lines) == 0 {
+					continue
+				}
+				if item.Synced {
 					var b strings.Builder
 					for i, line := range item.Lines {
 						if i > 0 {
 							b.WriteByte('\n')
 						}
-						b.WriteString(formatLRC(line.Start, line.Value))
+						b.WriteString(formatLRC(line.Start+item.Offset, line.Value))
 					}
 					return b.String(), "", nil
 				}
+				if plainFallback == "" {
+					var b strings.Builder
+					for i, line := range item.Lines {
+						if i > 0 {
+							b.WriteByte('\n')
+						}
+						b.WriteString(line.Value)
+					}
+					plainFallback = strings.TrimSpace(b.String())
+				}
+			}
+			if plainFallback != "" {
+				return "", plainFallback, nil
 			}
 		}
 	}
@@ -206,8 +223,14 @@ func (c *Client) GetLyrics(ctx context.Context, id, artist, title string) (strin
 			"artist": {artist},
 			"title":  {title},
 		}
-		if err := c.call(ctx, "getLyrics", params, &stdResp); err == nil && stdResp.Lyrics.Content != "" {
-			return "", stdResp.Lyrics.Content, nil
+		if err := c.call(ctx, "getLyrics", params, &stdResp); err == nil {
+			text := strings.TrimSpace(stdResp.Lyrics.Value)
+			if text == "" {
+				text = strings.TrimSpace(stdResp.Lyrics.Content)
+			}
+			if text != "" {
+				return "", text, nil
+			}
 		}
 	}
 

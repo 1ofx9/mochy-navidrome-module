@@ -7,6 +7,8 @@
 
 A lightweight, stateless web module connecting [Navidrome](https://www.navidrome.org/) and Subsonic-compatible music servers to [Mochy Music](https://realidkroo.github.io/Mochy-Music/) on Android.
 
+> **Using Mochy 9.0+ or want zero-Docker setup?** Check out **[Navichy](https://github.com/1ofx9/navichy)** — a standalone `.mochypck` pack that connects directly from the Mochy app to your Navidrome / Tailscale server without hosting a container. Keep using this Docker module for **Mochy 8.x** (`Add from a link`) or multi-server reverse-proxy setups.
+
 ## Features
 
 - **Mochy Web Module Spec**: Implements `/manifest.json`, `/icon.png`, `/logo.png`, `/search`, `/stream/{id}`, `/audio/{id}`, `/art/{id}`, `/lyrics`, `/metadata`, and `/health`.
@@ -68,7 +70,7 @@ Verify that the module is healthy:
 
 ```bash
 curl http://localhost:8090/health
-# {"status":"ok","version":"1.5.2"}
+# {"status":"ok","version":"1.5.3"}
 ```
 
 ## Reverse Proxy Setup (Optional)

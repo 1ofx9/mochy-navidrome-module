@@ -102,7 +102,8 @@ func (f *Navidrome) serve(w http.ResponseWriter, r *http.Request) {
 		})
 	case "getLyricsBySongId":
 		id := q.Get("id")
-		if id == "s-1" {
+		switch id {
+		case "s-1":
 			writeSub(w, map[string]any{
 				"status": "ok",
 				"lyricsList": map[string]any{
@@ -113,6 +114,40 @@ func (f *Navidrome) serve(w http.ResponseWriter, r *http.Request) {
 							"line": []map[string]any{
 								{"start": 12340, "value": "I've been walking down this road"},
 								{"start": 15800, "value": "With the radio on"},
+							},
+						},
+					},
+				},
+			})
+			return
+		case "s-4":
+			writeSub(w, map[string]any{
+				"status": "ok",
+				"lyricsList": map[string]any{
+					"structuredLyrics": []map[string]any{
+						{
+							"lang":   "eng",
+							"synced": true,
+							"offset": 500,
+							"line": []map[string]any{
+								{"start": 12340, "value": "Offset line one"},
+							},
+						},
+					},
+				},
+			})
+			return
+		case "s-3":
+			writeSub(w, map[string]any{
+				"status": "ok",
+				"lyricsList": map[string]any{
+					"structuredLyrics": []map[string]any{
+						{
+							"lang":   "eng",
+							"synced": false,
+							"line": []map[string]any{
+								{"value": "Small town line one"},
+								{"value": "Small town line two"},
 							},
 						},
 					},
@@ -130,9 +165,9 @@ func (f *Navidrome) serve(w http.ResponseWriter, r *http.Request) {
 			writeSub(w, map[string]any{
 				"status": "ok",
 				"lyrics": map[string]any{
-					"artist":  "Limp Bizkit",
-					"title":   "Endless Slaughter",
-					"content": "Line one of slaughter\nLine two of slaughter",
+					"artist": "Limp Bizkit",
+					"title":  "Endless Slaughter",
+					"value":  "Line one of slaughter\nLine two of slaughter",
 				},
 			})
 			return

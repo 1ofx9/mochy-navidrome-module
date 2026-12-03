@@ -20,7 +20,7 @@ import (
 	"github.com/1ofx9/mochy-navidrome-module/internal/server"
 )
 
-var version = "1.5.2"
+var version = "1.5.3"
 
 const shutdownGrace = 10 * time.Second
 
